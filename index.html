@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  /* =====================================================================
+     CONFIGURATION — edit these values only
+     ---------------------------------------------------------------------
+     GOOGLE_FORM_URL : paste your Google Form link between the quotes.
+                       e.g. "https://forms.gle/AbCdEf123456"
+                       Every "Register Now" button on the page uses it.
+     CONTACTS        : WhatsApp organisers. `wa` must be the full number in
+                       international format, digits only, no "+" or leading 0
+                       (e.g. 0300-1234567 in Pakistan -> "923001234567").
+     ===================================================================== */
+  const GOOGLE_FORM_URL = "#";
+
+  const CONTACTS = [
+    { name: "Person 1", role: "Registrations", display: "0123-4567890", wa: "921234567890" },
+    { name: "Person 2", role: "Team Queries",  display: "0123-4567890", wa: "921234567890" },
+    { name: "Person 3", role: "Match Desk",    display: "0123-4567890", wa: "921234567890" }
+  ];
+
+  const WHATSAPP_MESSAGE = "Assalam-o-Alaikum! I'd like to register for A.G.W.A Super League (ASL) — Special Edition Season 5.";
+</script>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A.G.W.A Super League (ASL) — Special Edition Season 5 | Registration</title>
+<meta name="description" content="Register for A.G.W.A Super League (ASL) Special Edition Season 5 — a private local cricket tournament. Itefaaq, Itehaad, A-S-L ka Naara." />
+<meta name="theme-color" content="#143624" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ivory:#FAF7F2;
+    --ivory-2:#F2ECE1;
+    --turf:#143624;
+    --turf-2:#0F2A1C;
+    --walnut:#5C3317;
+    --walnut-2:#4A2812;
+    --brass:#C89D3C;
+    --brass-2:#B08630;
+    --ink:#1A1A1A;
+    --muted:#5E5A52;
+    --line:#E3DACB;
+    --leather:#7B2418;
+    --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --max:1200px;
+    --nav-h:68px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+  body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family:var(--sans);font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:18px 30px;border-radius:0;border:2px solid var(--brass);cursor:pointer;
+    background:var(--brass);color:var(--ink);
+    transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .btn:hover{background:#D6AC4C;border-color:#D6AC4C}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+  .btn--dark{background:var(--walnut);border-color:var(--walnut);color:var(--ivory)}
+  .btn--dark:hover{background:var(--walnut-2);border-color:var(--walnut-2)}
+  .btn--dark:focus-visible{outline-color:var(--walnut)}
+  .btn .bat{width:26px;height:26px;flex:none;overflow:visible}
+  .btn .bat g{transform-origin:20px 4px;transform:rotate(18deg)}
+  .btn:hover .bat g,.btn:focus-visible .bat g{animation:swing .62s cubic-bezier(.3,.7,.2,1) forwards}
+  @keyframes swing{
+    0%{transform:rotate(18deg)}
+    28%{transform:rotate(62deg)}
+    62%{transform:rotate(-58deg)}
+    82%{transform:rotate(-40deg)}
+    100%{transform:rotate(-46deg)}
+  }
+  .btn .arrow{transition:transform .2s ease}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* ---------- Navigation ---------- */
+  .nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(250,247,242,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+  .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{width:40px;height:40px;display:grid;place-items:center;background:var(--turf);color:var(--brass);font-family:var(--serif);font-weight:800;font-size:.95rem;letter-spacing:.04em;border:1px solid var(--brass)}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-text strong{font-family:var(--serif);font-size:1.05rem;color:var(--turf)}
+  .brand-text span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--walnut);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+  .nav-links a{display:block;padding:10px 16px;font-size:.88rem;font-weight:600;color:var(--ink);position:relative}
+  .nav-links a::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+  .nav-cta{padding:11px 18px;font-size:.78rem}
+  .nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;cursor:pointer;place-items:center}
+  .nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+  .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:transform .2s}
+  .nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--turf);color:var(--ivory);overflow:hidden;isolation:isolate}
+  .hero-grid-lines{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .hero-grid-lines .wrap{height:100%;position:relative}
+  .hero-grid-lines .wrap::before,.hero-grid-lines .wrap::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(250,247,242,.08)}
+  .hero-grid-lines .wrap::before{left:24px}
+  .hero-grid-lines .wrap::after{right:24px}
+  .hero-grid-lines .mid{position:absolute;top:0;bottom:0;left:calc(24px + (100% - 48px) * .58);width:1px;background:rgba(250,247,242,.08)}
+  .hero-inner{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:min(calc(100svh - var(--nav-h)),860px)}
+  .hero-copy{padding:88px 56px 88px 24px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(250,247,242,0)}
+  .kicker{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;border:1px solid var(--brass);color:var(--brass);padding:9px 16px;margin-bottom:32px}
+  .kicker i{width:6px;height:6px;background:var(--brass);transform:rotate(45deg);display:block}
+  .hero h1{font-family:var(--serif);font-weight:900;line-height:.98;letter-spacing:-.01em;font-size:clamp(2.6rem,6.4vw,5.6rem);color:var(--ivory)}
+  .hero h1 .accent{display:block;color:var(--brass);font-weight:800}
+  .rule{display:flex;align-items:center;gap:14px;margin:30px 0 26px}
+  .rule::before{content:"";width:56px;height:2px;background:var(--brass)}
+  .rule span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(250,247,242,.6);font-weight:600}
+  .hero-sub{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:540px;color:rgba(250,247,242,.86)}
+  .hero-sub em{font-family:var(--serif);font-style:italic;color:var(--ivory);font-size:1.12em}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:40px}
+  .hero-link{font-size:.85rem;font-weight:600;letter-spacing:.06em;color:rgba(250,247,242,.85);border-bottom:1px solid rgba(200,157,60,.6);padding-bottom:3px}
+  .hero-link:hover{color:var(--brass)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:56px;border-top:1px solid rgba(250,247,242,.14)}
+  .hero-stats div{padding:18px 36px 0 0;margin-right:36px;border-right:1px solid rgba(250,247,242,.14)}
+  .hero-stats div:last-child{border-right:0;margin-right:0}
+  .hero-stats b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--ivory);line-height:1.1}
+  .hero-stats small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,247,242,.55);font-weight:600}
+
+  /* Trophy showcase */
+  .showcase{position:relative;display:flex;align-items:center;justify-content:center;padding:64px 24px;perspective:1000px}
+  .showcase-stage{position:relative;display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;will-change:transform}
+  .frame{position:relative;padding:14px;border:1px solid var(--brass);background:var(--turf-2);will-change:transform}
+  .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,157,60,.35);pointer-events:none}
+  .corner{position:absolute;width:18px;height:18px;border-color:var(--brass);border-style:solid;border-width:0}
+  .corner.tl{top:-6px;left:-6px;border-top-width:2px;border-left-width:2px}
+  .corner.tr{top:-6px;right:-6px;border-top-width:2px;border-right-width:2px}
+  .corner.bl{bottom:-6px;left:-6px;border-bottom-width:2px;border-left-width:2px}
+  .corner.br{bottom:-6px;right:-6px;border-bottom-width:2px;border-right-width:2px}
+  .trophy-window{position:relative;width:clamp(230px,24vw,300px);aspect-ratio:507/1030;overflow:hidden;background:transparent}
+  .trophy-window img{position:absolute;left:3%;right:3%;bottom:0;width:94%;height:auto;will-change:transform}
+  .plinth{position:relative;width:calc(100% + 56px);margin-top:0;will-change:transform}
+  .plinth-top{height:14px;background:var(--walnut-2);border:1px solid var(--brass);border-top:0}
+  .plinth-body{background:var(--walnut);border:1px solid var(--brass);border-top:0;padding:16px 18px;text-align:center}
+  .plinth-plate{display:inline-block;background:var(--brass);color:var(--ink);padding:7px 16px;font-family:var(--serif);font-weight:800;font-size:.86rem;letter-spacing:.14em}
+  .plinth-body small{display:block;margin-top:8px;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,247,242,.72);font-weight:600}
+  .showcase-caption{position:absolute;right:24px;bottom:28px;writing-mode:vertical-rl;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,247,242,.4);font-weight:600}
+
+  /* ---------- Seam divider + rolling ball ---------- */
+  .seam{position:relative;height:72px;background:var(--ivory);overflow:hidden}
+  .seam.on-turf{background:var(--turf)}
+  .seam-track{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:18px}
+  .seam-track .line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--walnut)}
+  .seam-track .stitch{position:absolute;left:0;right:0;height:5px;
+    background-image:repeating-linear-gradient(90deg,var(--brass) 0 7px,transparent 7px 13px)}
+  .seam-track .stitch.top{top:0}
+  .seam-track .stitch.bot{bottom:0}
+  .seam.on-turf .seam-track .line{background:var(--brass)}
+  .seam.on-turf .seam-track .stitch{background-image:repeating-linear-gradient(90deg,rgba(250,247,242,.55) 0 7px,transparent 7px 13px)}
+  .ball{position:absolute;top:50%;left:0;width:44px;height:44px;margin-top:-22px;will-change:transform}
+  .ball svg{width:100%;height:100%}
+
+  /* ---------- Sections ---------- */
+  section{position:relative}
+  .section{padding:104px 0}
+  .section-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding-bottom:36px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+  .section-head .eyebrow{color:var(--walnut);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .section-head .eyebrow::before{content:"";width:28px;height:2px;background:var(--brass)}
+  .section-head h2{font-family:var(--serif);font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;color:var(--turf)}
+  .section-head p{margin-top:16px;color:var(--muted);max-width:560px}
+
+  /* Wickets */
+  .wickets{width:120px;height:132px;cursor:pointer;flex:none}
+  .wickets svg{width:100%;height:100%;overflow:visible}
+  .wickets .bail{transform-box:fill-box;transform-origin:center}
+  .wickets .stump{transform-box:fill-box;transform-origin:50% 100%}
+  .wickets:hover .bail-l,.wickets:focus-visible .bail-l{animation:bailL .9s cubic-bezier(.3,.6,.3,1)}
+  .wickets:hover .bail-r,.wickets:focus-visible .bail-r{animation:bailR .9s cubic-bezier(.3,.6,.3,1) .05s}
+  .wickets:hover .stump,.wickets:focus-visible .stump{animation:rattle .45s ease-in-out}
+  .wickets:hover .stump:nth-of-type(2){animation-delay:.04s}
+  .wickets:hover .stump:nth-of-type(3){animation-delay:.08s}
+  @keyframes bailL{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(-4px,-16px) rotate(-22deg)}55%{transform:translate(-2px,-4px) rotate(8deg)}72%{transform:translate(0,-6px) rotate(-4deg)}100%{transform:translate(0,0) rotate(0)}}
+  @keyframes bailR{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(5px,-20px) rotate(26deg)}55%{transform:translate(2px,-3px) rotate(-8deg)}72%{transform:translate(0,-5px) rotate(4deg)}100%{transform:translate(0,0) rotate(0)}}
+  @keyframes rattle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.2deg)}50%{transform:rotate(1.8deg)}75%{transform:rotate(-1deg)}}
+  .wickets-label{display:block;text-align:center;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:600}
+
+  /* Bento */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .card{position:relative;background:var(--ivory);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 32px 34px;display:flex;flex-direction:column;min-height:260px;transition:background-color .25s ease}
+  .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--brass);transition:width .35s ease}
+  .card:hover{background:#FFFDF9}
+  .card:hover::before{width:100%}
+  .card .num{position:absolute;top:30px;right:30px;font-family:var(--serif);font-weight:700;font-size:.95rem;color:#B9AE9C}
+  .card .icon{width:56px;height:56px;margin-bottom:auto}
+  .card .icon svg{width:100%;height:100%;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .card .w{stroke:var(--walnut)}
+  .card .b{stroke:var(--brass)}
+  .card .bf{fill:var(--brass);stroke:none}
+  .card h3{font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.15;color:var(--ink);margin-top:40px}
+  .card p{margin-top:10px;color:var(--muted);font-size:.95rem;max-width:380px}
+  .card.span-2{grid-column:span 2}
+  .card.feature{background:var(--ivory-2)}
+  .card.feature:hover{background:#F5F0E6}
+  .card.wide{grid-column:span 4;flex-direction:row;align-items:center;gap:40px;min-height:200px;background:var(--turf);color:var(--ivory);border-color:var(--turf)}
+  .card.wide::before{background:var(--brass)}
+  .card.wide:hover{background:#173d29}
+  .card.wide .icon{margin:0;width:84px;height:84px;flex:none;padding:14px;border:1px solid rgba(200,157,60,.6)}
+  .card.wide .w{stroke:var(--ivory)}
+  .card.wide h3{color:var(--ivory);margin-top:0;font-size:1.9rem}
+  .card.wide p{color:rgba(250,247,242,.75);max-width:560px}
+  .card.wide .num{color:rgba(250,247,242,.4)}
+  .card.wide .tag{margin-left:auto;flex:none;border:1px solid var(--brass);color:var(--brass);padding:10px 16px}
+
+  /* Callout */
+  .callout-section{padding:0 0 112px}
+  .callout{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--walnut)}
+  .callout-left{background:var(--walnut);color:var(--ivory);padding:56px 52px;position:relative}
+  .callout-left .eyebrow{color:var(--brass);margin-bottom:18px;display:block}
+  .callout-left h2{font-family:var(--serif);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.08}
+  .callout-left p{margin-top:18px;color:rgba(250,247,242,.8);max-width:460px}
+  .callout-right{background:var(--ivory);padding:56px 52px;display:flex;flex-direction:column;justify-content:center;gap:24px;position:relative}
+  .checklist{list-style:none;display:grid;gap:12px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;color:var(--ink)}
+  .checklist li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--brass);transform:rotate(45deg)}
+  .spots{display:flex;align-items:center;gap:14px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--walnut)}
+  .spots .bar{flex:1;height:6px;background:var(--line);position:relative;max-width:180px}
+  .spots .bar i{position:absolute;inset:0 22% 0 0;background:var(--walnut)}
+
+  /* Contact */
+  .contact{background:var(--turf);color:var(--ivory);padding:104px 0 0}
+  .contact .section-head{border-color:rgba(250,247,242,.14)}
+  .contact .section-head h2{color:var(--ivory)}
+  .contact .section-head .eyebrow{color:var(--brass)}
+  .contact .section-head p{color:rgba(250,247,242,.72)}
+  .contacts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(250,247,242,.16)}
+  .person{display:flex;flex-direction:column;gap:6px;padding:34px 32px;border-right:1px solid rgba(250,247,242,.16);transition:background-color .2s ease;position:relative}
+  .person:last-child{border-right:0}
+  .person:hover{background:rgba(250,247,242,.04)}
+  .person .role{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700}
+  .person .name{font-family:var(--serif);font-size:1.5rem;font-weight:700}
+  .person .num{font-size:1.15rem;font-weight:600;letter-spacing:.04em;color:rgba(250,247,242,.88);font-variant-numeric:tabular-nums}
+  .person .chat{margin-top:18px;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:12px 16px;border:1px solid var(--brass);color:var(--brass);transition:background-color .2s,color .2s}
+  .person:hover .chat,.person:focus-visible .chat{background:var(--brass);color:var(--ink)}
+  .person:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+  .person .chat svg{width:16px;height:16px}
+  .footer{margin-top:88px;border-top:1px solid rgba(250,247,242,.14);padding:28px 0 32px}
+  .footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .footer p{font-size:.82rem;color:rgba(250,247,242,.65);letter-spacing:.04em}
+  .footer p strong{color:var(--ivory);font-weight:600}
+  .footer .motto{font-family:var(--serif);font-style:italic;color:var(--brass);font-size:.95rem}
+
+  /* Toast */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--ivory);padding:14px 20px;font-size:.88rem;border-left:3px solid var(--brass);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;max-width:calc(100% - 32px)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .hero-copy{padding:72px 32px 72px 24px}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .card.span-2{grid-column:span 2}
+    .card.wide{grid-column:span 2}
+  }
+  @media (max-width:860px){
+    .nav-links,.nav-cta{display:none}
+    .nav-toggle{display:grid}
+    .nav.open .nav-links{display:flex;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--ivory);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+    .nav.open .nav-links a{padding:14px 8px;border-bottom:1px solid var(--line)}
+    .nav.open .nav-links a::after{display:none}
+    .nav.open .nav-toggle span{background:transparent}
+    .nav.open .nav-toggle span::before{transform:translateY(6px) rotate(45deg)}
+    .nav.open .nav-toggle span::after{transform:translateY(-6px) rotate(-45deg)}
+    .hero-inner{grid-template-columns:minmax(0,1fr);min-height:0}
+    .hero-grid-lines .mid{display:none}
+    .hero-copy{padding:64px 24px 24px}
+    .showcase{padding:32px 24px 72px}
+    .showcase-caption{display:none}
+    .trophy-window{width:min(220px,52vw)}
+    .callout{grid-template-columns:1fr}
+    .callout-left,.callout-right{padding:44px 32px}
+    .contacts{grid-template-columns:1fr}
+    .person{border-right:0;border-bottom:1px solid rgba(250,247,242,.16)}
+    .person:last-child{border-bottom:0}
+    .section-head{grid-template-columns:1fr}
+    .section-head .wickets{justify-self:start}
+  }
+  @media (max-width:600px){
+    .bento{grid-template-columns:1fr}
+    .card.span-2,.card.wide{grid-column:span 1}
+    .card.wide{flex-direction:column;align-items:flex-start;gap:24px}
+    .card.wide .tag{margin-left:0}
+    .hero-stats{grid-template-columns:repeat(3,1fr)}
+    .hero-stats div{padding-right:12px;margin-right:12px}
+    .hero-stats b{font-size:1.5rem}
+    .section{padding:80px 0}
+    .brand-text span{display:none}
+    .kicker{font-size:.62rem;letter-spacing:.14em;white-space:nowrap;padding:8px 12px;gap:8px}
+    .btn{padding:16px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Willow bat (blade + handle). Pivot near handle top. -->
+    <symbol id="bat" viewBox="0 0 40 40">
+      <g>
+        <rect x="18.6" y="2" width="2.8" height="11" rx="1" fill="currentColor"/>
+        <path d="M17 13 h6 l1 22 a3 3 0 0 1 -3 3 h-2 a3 3 0 0 1 -3 -3 z" fill="currentColor"/>
+        <path d="M20 16 v18" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
+      </g>
+    </symbol>
+    <!-- Stitched leather cricket ball -->
+    <symbol id="ball" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22" fill="#7B2418"/>
+      <circle cx="24" cy="24" r="22" fill="none" stroke="#5A170F" stroke-width="1.5"/>
+      <path d="M17 3.2 C 22 16, 22 32, 17 44.8" fill="none" stroke="#FAF7F2" stroke-width="1.4"/>
+      <path d="M31 3.2 C 26 16, 26 32, 31 44.8" fill="none" stroke="#FAF7F2" stroke-width="1.4"/>
+      <g stroke="#C89D3C" stroke-width="1.2" stroke-linecap="round">
+        <path d="M17.2 8 l3 -.6"/><path d="M18.4 13 l3 -.3"/><path d="M19 18 l3 0"/><path d="M19.3 23 l3 0"/><path d="M19 28 l3 0"/><path d="M18.4 33 l3 .3"/><path d="M17.2 38 l3 .6"/>
+        <path d="M30.8 8 l-3 -.6"/><path d="M29.6 13 l-3 -.3"/><path d="M29 18 l-3 0"/><path d="M28.7 23 l-3 0"/><path d="M29 28 l-3 0"/><path d="M29.6 33 l-3 .3"/><path d="M30.8 38 l-3 .6"/>
+      </g>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#overview" class="brand" aria-label="ASL home">
+      <span class="brand-mark">ASL</span>
+      <span class="brand-text"><strong>A.G.W.A Super League</strong><span>Special Edition · S5</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview" data-spy>Overview</a></li>
+        <li><a href="#perks" data-spy>Tournament Perks</a></li>
+        <li><a href="#contact" data-spy>Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn nav-cta" data-register href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener">Register Now</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO / OVERVIEW ============ -->
+<section class="hero" id="overview" aria-labelledby="hero-title">
+  <div class="hero-grid-lines" aria-hidden="true"><div class="wrap"><span class="mid"></span></div></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="kicker eyebrow"><i></i>Special Edition • Season 5<i></i></span>
+      <h1 id="hero-title">A.G.W.A Super League <span class="accent">(ASL)</span></h1>
+      <div class="rule"><span>Private Local Cricket Tournament</span></div>
+      <p class="hero-sub"><em>Itefaaq, Itehaad, A-S-L ka Naara</em> — Step onto the pitch for Season 5.</p>
+      <div class="hero-actions">
+        <a class="btn" data-register href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener">
+          <svg class="bat" aria-hidden="true"><use href="#bat"/></svg>
+          Register Now
+        </a>
+        <a class="hero-link" href="#perks">View tournament perks ↓</a>
+      </div>
+      <div class="hero-stats" aria-label="Tournament at a glance">
+        <div><b>S5</b><small>Special Edition</small></div>
+        <div><b>07</b><small>Player Perks</small></div>
+        <div><b>Ltd.</b><small>Team Spots</small></div>
+      </div>
+    </div>
+
+    <div class="showcase" id="showcase">
+      <div class="showcase-stage" id="stage">
+        <div class="frame" id="frame">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="trophy-window">
+            <img id="trophyImg" src="assets/trophy-cutout.png" alt="The AGWA championship trophy — a polished walnut three-pillar stand holding a wooden cricket ball, with a brass AGWA nameplate" width="507" height="989" />
+          </div>
+        </div>
+        <div class="plinth" id="plinth">
+          <div class="plinth-top"></div>
+          <div class="plinth-body">
+            <span class="plinth-plate">AGWA</span>
+            <small>Season 5 · Championship Trophy</small>
+          </div>
+        </div>
+      </div>
+      <span class="showcase-caption" aria-hidden="true">The Silverware · Est. ASL</span>
+    </div>
+  </div>
+</section>
+
+<!-- Seam divider with scroll-linked ball -->
+<div class="seam" data-seam aria-hidden="true">
+  <div class="seam-track"><span class="stitch top"></span><span class="line"></span><span class="stitch bot"></span></div>
+  <div class="ball"><svg><use href="#ball"/></svg></div>
+</div>
+
+<!-- ============ PERKS ============ -->
+<section class="section" id="perks" aria-labelledby="perks-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Tournament Highlights</span>
+        <h2 id="perks-title">Season 5 Tournament Perks</h2>
+        <p>Everything a team needs on match day — taken care of, so you can focus on the cricket.</p>
+      </div>
+      <div class="wickets" tabindex="0" role="img" aria-label="Wooden stumps and bails — hover to rattle the bails">
+        <svg viewBox="0 0 120 132" aria-hidden="true">
+          <!-- ground line -->
+          <line x1="8" y1="124" x2="112" y2="124" stroke="#E3DACB" stroke-width="2"/>
+          <!-- stumps -->
+          <rect class="stump" x="27" y="26" width="9" height="98" fill="#5C3317"/>
+          <rect class="stump" x="55.5" y="26" width="9" height="98" fill="#5C3317"/>
+          <rect class="stump" x="84" y="26" width="9" height="98" fill="#5C3317"/>
+          <!-- stump top caps -->
+          <rect x="27" y="26" width="9" height="3" fill="#C89D3C"/>
+          <rect x="55.5" y="26" width="9" height="3" fill="#C89D3C"/>
+          <rect x="84" y="26" width="9" height="3" fill="#C89D3C"/>
+          <!-- bails -->
+          <g class="bail bail-l"><rect x="29" y="20" width="33.5" height="5" rx="2.5" fill="#C89D3C"/></g>
+          <g class="bail bail-r"><rect x="57.5" y="20" width="33.5" height="5" rx="2.5" fill="#C89D3C"/></g>
+        </svg>
+        <span class="wickets-label">Hover</span>
+      </div>
+    </div>
+
+    <div class="bento">
+      <!-- 1 -->
+      <article class="card span-2 feature reveal">
+        <span class="num">01</span>
+        <div class="icon"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <path class="w" d="M8 30h40a20 14 0 0 1-40 0z"/>
+          <path class="w" d="M14 48h28"/>
+          <path class="b" d="M20 22c0-3 3-3 3-6s-3-3-3-6M28 22c0-3 3-3 3-6s-3-3-3-6M36 22c0-3 3-3 3-6s-3-3-3-6"/>
+        </svg></div>
+        <h3>Lunch For Teams Included</h3>
+        <p>Complimentary match-day lunch for players.</p>
+      </article>
+      <!-- 2 -->
+      <article class="card reveal">
+        <span class="num">02</span>
+        <div class="icon"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <rect class="w" x="5" y="16" width="34" height="26"/>
+          <path class="w" d="M39 25l12-7v20l-12-7"/>
+          <circle class="bf" cx="12" cy="23" r="2.5"/>
+          <path class="b" d="M12 48h20"/>
+        </svg></div>
+        <h3>Live Coverage</h3>
+        <p>Full match broadcast and highlight coverage.</p>
+      </article>
+      <!-- 3 -->
+      <article class="card reveal">
+        <span class="num">03</span>
+        <div class="icon"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <rect class="w" x="5" y="9" width="46" height="32"/>
+          <path class="w" d="M22 48h12M28 41v7"/>
+          <path class="b" d="M12 31l7-8 6 5 7-9 6 6 6-6"/>
+          <path class="w" d="M5 17h46" opacity=".5"/>
+        </svg></div>
+        <h3>Live Scoring</h3>
+        <p>Real-time ball-by-ball digital scoreboard updates.</p>
+      </article>
+      <!-- 4 -->
+      <article class="card reveal">
+        <span class="num">04</span>
+        <div class="icon"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <circle class="w" cx="18" cy="15" r="6"/>
+          <circle class="w" cx="38" cy="15" r="6"/>
+          <path class="w" d="M6 44v-8a10 10 0 0 1 10-10h4M50 44v-8a10 10 0 0 0-10-10h-4"/>
+          <path class="b" d="M20 34l5 5 11-11M22 30l6-4 6 4"/>
+        </svg></div>
+        <h3>Friendly Environment</h3>
+        <p>Competitive yet brotherly community atmosphere.</p>
+      </article>
+      <!-- 5 -->
+      <article class="card span-2 feature reveal">
+        <span class="num">05</span>
+        <div class="icon"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <circle class="w" cx="20" cy="30" r="14"/>
+          <path class="b" d="M14 17.5c4 7 4 18 0 25M26 17.5c-4 7-4 18 0 25"/>
+          <circle class="w" cx="43" cy="20" r="9"/>
+          <circle class="b" cx="43" cy="20" r="3.5"/>
+          <path class="w" d="M43 29v6"/>
+        </svg></div>
+        <h3>Ball &amp; Tapes Provided</h3>
+        <p>Official match balls and tape-ball gear supplied.</p>
+      </article>
+      <!-- 6 -->
+      <article class="card reveal">
+        <span class="num">06</span>
+        <div class="icon"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <circle class="w" cx="28" cy="11" r="6"/>
+          <path class="w" d="M18 50V30a10 10 0 0 1 20 0v20"/>
+          <path class="b" d="M38 30l10-14"/>
+          <path class="b" d="M22 50V38M34 50V38"/>
+          <path class="w" d="M23 6h10"/>
+        </svg></div>
+        <h3>Professional Umpires</h3>
+        <p>Neutral, experienced umpiring for fair play.</p>
+      </article>
+      <!-- 7 -->
+      <article class="card wide reveal">
+        <span class="num">07</span>
+        <div class="icon"><svg viewBox="0 0 56 56" aria-hidden="true">
+          <circle class="b" cx="28" cy="13" r="8"/>
+          <path class="b" d="M24 6.5c2.5 4 2.5 9 0 13M32 6.5c-2.5 4-2.5 9 0 13"/>
+          <path class="w" d="M18 14l4 22M38 14l-4 22M28 21v15"/>
+          <rect class="w" x="14" y="36" width="28" height="8"/>
+          <rect class="w" x="10" y="44" width="36" height="6"/>
+        </svg></div>
+        <div>
+          <h3>Trophies for Winners</h3>
+          <p>Prestigious AGWA championship silverware and awards.</p>
+        </div>
+        <span class="tag eyebrow">Championship Honours</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALLOUT ============ -->
+<section class="callout-section" aria-labelledby="callout-title">
+  <div class="wrap">
+    <div class="callout reveal">
+      <div class="callout-left">
+        <span class="eyebrow">Registration Open · Limited Spots</span>
+        <h2 id="callout-title">Spots for Special Edition Season 5 are limited.</h2>
+        <p>Teams and individual players — secure your place before the draw closes. Once the slots are filled, registration ends.</p>
+      </div>
+      <div class="callout-right">
+        <ul class="checklist">
+          <li>Takes under two minutes via Google Form</li>
+          <li>Open to full teams and individual players</li>
+          <li>Confirmation shared by the organisers on WhatsApp</li>
+        </ul>
+        <div class="spots"><span>Filling fast</span><span class="bar"><i></i></span></div>
+        <div>
+          <a class="btn btn--dark" data-register href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener">
+            <svg class="bat" aria-hidden="true"><use href="#bat"/></svg>
+            Register Now <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Seam divider (on turf) -->
+<div class="seam on-turf" data-seam aria-hidden="true">
+  <div class="seam-track"><span class="stitch top"></span><span class="line"></span><span class="stitch bot"></span></div>
+  <div class="ball"><svg><use href="#ball"/></svg></div>
+</div>
+
+<!-- ============ CONTACT + FOOTER ============ -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Organisers</span>
+        <h2 id="contact-title">Registration Queries</h2>
+        <p>Have a question about teams, fixtures or the form? Message any of our organisers directly on WhatsApp.</p>
+      </div>
+    </div>
+    <div class="contacts reveal" id="contacts"><!-- populated from CONTACTS config --></div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>A.G.W.A Super League (ASL)</strong> • Special Edition Season 5</p>
+      <p class="motto">Itefaaq, Itehaad, A-S-L ka Naara</p>
+    </div>
+  </footer>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Register buttons -> GOOGLE_FORM_URL ---------- */
+  const formReady = GOOGLE_FORM_URL && GOOGLE_FORM_URL !== "#" && GOOGLE_FORM_URL !== "YOUR_GOOGLE_FORM_LINK_HERE";
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+  }
+  document.querySelectorAll("[data-register]").forEach(a => {
+    a.href = formReady ? GOOGLE_FORM_URL : "#";
+    if (!formReady) {
+      a.removeAttribute("target");
+      a.addEventListener("click", e => { e.preventDefault(); showToast("Registration form opens soon — please contact an organiser on WhatsApp."); });
+    }
+  });
+
+  /* ---------- WhatsApp contacts ---------- */
+  const contactsEl = document.getElementById("contacts");
+  const msg = encodeURIComponent(WHATSAPP_MESSAGE);
+  contactsEl.innerHTML = CONTACTS.map(c => `
+    <a class="person" href="https://wa.me/${c.wa}?text=${msg}" target="_blank" rel="noopener" aria-label="Chat with ${c.name} on WhatsApp, ${c.display}">
+      <span class="role">${c.role}</span>
+      <span class="name">${c.name}</span>
+      <span class="num">${c.display}</span>
+      <span class="chat"><svg aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</span>
+    </a>`).join("");
+
+  /* ---------- Mobile nav ---------- */
+  const nav = document.getElementById("nav");
+  const toggle = document.getElementById("navToggle");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => {
+    nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false");
+  }));
+
+  /* ---------- Scroll spy ---------- */
+  const spyLinks = [...document.querySelectorAll("[data-spy]")];
+  const spyTargets = spyLinks.map(a => document.querySelector(a.getAttribute("href")));
+  function updateSpy(){
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let idx = 0;
+    spyTargets.forEach((t, i) => { if (t.offsetTop <= y) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = spyTargets.length - 1;
+    spyLinks.forEach((a, i) => a.classList.toggle("active", i === idx));
+  }
+
+  /* ---------- Scroll-linked rolling cricket balls ---------- */
+  const seams = [...document.querySelectorAll("[data-seam]")].map(el => ({ el, ball: el.querySelector(".ball") }));
+  function updateSeams(){
+    const vh = window.innerHeight;
+    seams.forEach(({ el, ball }) => {
+      const r = el.getBoundingClientRect();
+      // progress 0 when seam enters bottom of viewport, 1 when it leaves the top
+      let p = (vh - r.top) / (vh + r.height);
+      p = Math.min(1, Math.max(0, p));
+      const size = ball.offsetWidth;
+      const travel = r.width - size - 32;
+      const x = 16 + p * travel;
+      const deg = (x / (size / 2)) * (180 / Math.PI); // true rolling rotation
+      ball.style.transform = `translate3d(${x}px,0,0) rotate(${deg}deg)`;
+    });
+  }
+
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { updateSeams(); updateSpy(); ticking = false; });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  updateSeams(); updateSpy();
+
+  /* ---------- Trophy parallax on mouse move ---------- */
+  const hero = document.getElementById("overview");
+  const stage = document.getElementById("stage");
+  const frame = document.getElementById("frame");
+  const img = document.getElementById("trophyImg");
+  const plinth = document.getElementById("plinth");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!reduceMotion && finePointer) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    function loop(){
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      stage.style.transform = `rotateY(${cx * 5}deg) rotateX(${-cy * 4}deg)`;
+      frame.style.transform = `translate3d(${cx * 6}px,${cy * 6}px,0)`;
+      img.style.transform = `translate3d(${cx * 5}px,${cy * 5}px,0) scale(1.02)`;
+      plinth.style.transform = `translate3d(${cx * 2}px,${cy * 2}px,0)`;
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(loop);
+      else running = false;
+    }
+    function kick(){ if (!running) { running = true; requestAnimationFrame(loop); } }
+    hero.addEventListener("mousemove", e => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      kick();
+    });
+    hero.addEventListener("mouseleave", () => { tx = 0; ty = 0; kick(); });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach((el, i) => { el.style.transitionDelay = (el.classList.contains("card") ? (i % 4) * 60 : 0) + "ms"; io.observe(el); });
+  } else {
+    reveals.forEach(el => el.classList.add("in"));
+  }
+})();
+</script>
+</body>
+</html>
