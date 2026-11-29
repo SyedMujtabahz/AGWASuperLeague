@@ -9,9 +9,9 @@ export const GOOGLE_FORM_URL = "YOUR_GOOGLE_FORM_LINK_HERE";
 /* Organiser WhatsApp contacts.
    `wa` must be digits only in international format (no "+", spaces, or leading 0). */
 export const CONTACTS = [
-  { name: "Person 1", role: "Registrations", display: "0123-4567890", wa: "921234567890" },
-  { name: "Person 2", role: "Team Queries",  display: "0123-4567890", wa: "921234567890" },
-  { name: "Person 3", role: "Match Desk",    display: "0123-4567890", wa: "921234567890" },
+  { name: "Shan Mehdi", role: "Registrations", display: "0310-1036603", wa: "0310-1036603" },
+  { name: "Malik Intisar Murtaza", role: "Team Queries",  display: "0345-5914312", wa: "0345-5914312" },
+  { name: "Syed Simaq Rizvi", role: "Match Desk",    display: "0340-5658992", wa: "0340-5658992" },
 ];
 
 export const WHATSAPP_MESSAGE =
