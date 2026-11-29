@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.G.W.A Super League (ASL) — Special Edition Season 5</title>
+  <meta name="description" content="Register for A.G.W.A Super League (ASL) Special Edition Season 5 — a private local cricket tournament. Itefaaq, Itehaad, A-S-L ka Naara." />
+  <meta name="theme-color" content="#143624" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Fixed 3D WebGL Canvas Backdrop (pointer-events: none; interactions handled cleanly on stage overlays) -->
+  <div class="canvas-wrap" aria-hidden="true">
+    <canvas id="bg-canvas"></canvas>
+  </div>
+
+  <!-- Reusable SVG Symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="bat-icon" viewBox="0 0 40 40">
+        <g>
+          <rect x="18.6" y="2" width="2.8" height="11" rx="1" fill="currentColor" />
+          <path d="M17 13 h6 l1 22 a3 3 0 0 1 -3 3 h-2 a3 3 0 0 1 -3 -3 z" fill="currentColor" />
+          <path d="M20 16 v18" stroke="rgba(0,0,0,.28)" stroke-width="1" />
+        </g>
+      </symbol>
+      <symbol id="wa-icon" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Sticky Heritage Navigation -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#overview" class="brand" aria-label="ASL Home">
+        <span class="brand-mark">ASL</span>
+        <span class="brand-text">
+          <strong>A.G.W.A Super League</strong>
+          <span>Special Edition · S5</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#overview" data-spy>Overview</a></li>
+          <li><a href="#perks" data-spy>Tournament Perks</a></li>
+          <li><a href="#contact" data-spy>Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn nav-cta" data-register href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener noreferrer">
+        Register Now
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="ui-layer">
+    <!-- ============ HERO / OVERVIEW ============ -->
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="kicker eyebrow"><i></i>SPECIAL EDITION • SEASON 5<i></i></span>
+          <h1 id="hero-title">A.G.W.A SUPER LEAGUE <span class="accent">(ASL)</span></h1>
+          <div class="rule"><span>Private Local Cricket Tournament</span></div>
+          <p class="hero-sub"><em>Itefaaq, Itehaad, A-S-L ka Naara</em> — Step onto the pitch for Season 5.</p>
+
+          <div class="hero-actions">
+            <a class="btn" data-register href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener noreferrer">
+              <svg class="bat" aria-hidden="true"><use href="#bat-icon" /></svg>
+              Register Now
+            </a>
+            <a class="hero-link" href="#perks">Explore Season 5 Perks ↓</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Tournament highlights summary">
+            <div><b>S5</b><small>Special Edition</small></div>
+            <div><b>07</b><small>Player Perks</small></div>
+            <div><b>Ltd.</b><small>Team Spots</small></div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D AGWA Trophy Viewport Window -->
+        <div class="hero-stage-col">
+          <div class="trophy-frame">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <div
+              class="trophy-touch-zone"
+              id="trophy-touch-zone"
+              role="region"
+              aria-label="Interactive 3D AGWA Championship Trophy — drag horizontally to rotate"
+            >
+              <img
+                id="trophy-fallback"
+                class="trophy-fallback"
+                src="./trophy-fallback.png"
+                alt="AGWA Championship Trophy"
+                hidden
+              />
+            </div>
+
+            <div class="stage-plaque">
+              <span class="plaque-tag">DRAG TO ROTATE 3D TROPHY</span>
+              <span class="plaque-sub">Walnut • Brushed Brass • Carved Crown</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3D WILLOW BAT & LEATHER BALL STAGE BAND ============ -->
+    <section class="equipment-band" aria-label="Official Match Gear 3D Showcase">
+      <div class="wrap equipment-inner">
+        <div class="equipment-copy">
+          <span class="eyebrow">Match-Day Equipment</span>
+          <h2>English Willow &amp; Stitched Leather</h2>
+          <p>Official balls, tape-ball gear, and neutral umpires provided on every match day.</p>
+        </div>
+        <div class="equipment-stage" id="equipment-stage" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 1: TOURNAMENT PERKS (7-CARD BENTO) ============ -->
+    <section class="section perks-section" id="perks" aria-labelledby="perks-title">
+      <div class="wrap">
+        <div class="perks-header">
+          <div class="perks-header-card">
+            <span class="eyebrow">Tournament Highlights</span>
+            <h2 id="perks-title">Season 5 Tournament Perks</h2>
+            <p>Everything a squad needs on match day — organized with heritage discipline so you can focus purely on the cricket.</p>
+          </div>
+
+          <div class="wickets-card">
+            <div class="wickets-stage" id="wickets-stage" role="button" tabindex="0" aria-label="Interactive 3D Wooden Wickets and Bails — tap or hover to rattle the bails"></div>
+            <div class="wickets-bar">
+              <button class="btn-rattle" id="rattle-btn" type="button">Tap to Rattle Stumps</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento">
+          <!-- 1 -->
+          <article class="card span-2">
+            <span class="num">01</span>
+            <div class="icon">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <path class="w" d="M8 30h40a20 14 0 0 1-40 0z" />
+                <path class="w" d="M14 48h28" />
+                <path class="b" d="M20 22c0-3 3-3 3-6s-3-3-3-6M28 22c0-3 3-3 3-6s-3-3-3-6M36 22c0-3 3-3 3-6s-3-3-3-6" />
+              </svg>
+            </div>
+            <h3>Lunch Included</h3>
+            <p>Complimentary match-day lunch for players.</p>
+          </article>
+
+          <!-- 2 -->
+          <article class="card">
+            <span class="num">02</span>
+            <div class="icon">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <rect class="w" x="5" y="16" width="34" height="26" />
+                <path class="w" d="M39 25l12-7v20l-12-7" />
+                <circle class="bf" cx="12" cy="23" r="2.5" />
+                <path class="b" d="M12 48h20" />
+              </svg>
+            </div>
+            <h3>Live Coverage</h3>
+            <p>Full match broadcast and highlight coverage.</p>
+          </article>
+
+          <!-- 3 -->
+          <article class="card">
+            <span class="num">03</span>
+            <div class="icon">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <rect class="w" x="5" y="9" width="46" height="32" />
+                <path class="w" d="M22 48h12M28 41v7" />
+                <path class="b" d="M12 31l7-8 6 5 7-9 6 6 6-6" />
+                <path class="w" d="M5 17h46" opacity=".5" />
+              </svg>
+            </div>
+            <h3>Live Scoring</h3>
+            <p>Real-time ball-by-ball digital scoreboard updates.</p>
+          </article>
+
+          <!-- 4 -->
+          <article class="card">
+            <span class="num">04</span>
+            <div class="icon">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle class="w" cx="18" cy="15" r="6" />
+                <circle class="w" cx="38" cy="15" r="6" />
+                <path class="w" d="M6 44v-8a10 10 0 0 1 10-10h4M50 44v-8a10 10 0 0 0-10-10h-4" />
+                <path class="b" d="M20 34l5 5 11-11M22 30l6-4 6 4" />
+              </svg>
+            </div>
+            <h3>Friendly Environment</h3>
+            <p>Competitive yet brotherly community atmosphere.</p>
+          </article>
+
+          <!-- 5 -->
+          <article class="card span-2">
+            <span class="num">05</span>
+            <div class="icon">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle class="w" cx="20" cy="30" r="14" />
+                <path class="b" d="M14 17.5c4 7 4 18 0 25M26 17.5c-4 7-4 18 0 25" />
+                <circle class="w" cx="43" cy="20" r="9" />
+                <circle class="b" cx="43" cy="20" r="3.5" />
+                <path class="w" d="M43 29v6" />
+              </svg>
+            </div>
+            <h3>Ball &amp; Tapes Provided</h3>
+            <p>Official match balls and tape-ball gear supplied.</p>
+          </article>
+
+          <!-- 6 -->
+          <article class="card">
+            <span class="num">06</span>
+            <div class="icon">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle class="w" cx="28" cy="11" r="6" />
+                <path class="w" d="M18 50V30a10 10 0 0 1 20 0v20" />
+                <path class="b" d="M38 30l10-14" />
+                <path class="b" d="M22 50V38M34 50V38" />
+                <path class="w" d="M23 6h10" />
+              </svg>
+            </div>
+            <h3>Professional Umpires</h3>
+            <p>Neutral, experienced umpiring for fair play.</p>
+          </article>
+
+          <!-- 7 -->
+          <article class="card wide">
+            <span class="num">07</span>
+            <div class="icon">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle class="b" cx="28" cy="13" r="8" />
+                <path class="b" d="M24 6.5c2.5 4 2.5 9 0 13M32 6.5c-2.5 4-2.5 9 0 13" />
+                <path class="w" d="M18 14l4 22M38 14l-4 22M28 21v15" />
+                <rect class="w" x="14" y="36" width="28" height="8" />
+                <rect class="w" x="10" y="44" width="36" height="6" />
+              </svg>
+            </div>
+            <div>
+              <h3>Trophies for Winners</h3>
+              <p>Prestigious AGWA championship silverware and awards.</p>
+            </div>
+            <span class="tag eyebrow">Championship Honours</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: REGISTRATION CALLOUT ============ -->
+    <section class="section callout-section" aria-labelledby="callout-title">
+      <div class="wrap">
+        <div class="callout">
+          <div class="callout-left">
+            <span class="eyebrow">Registration Open · Limited Spots</span>
+            <h2 id="callout-title">Spots for Special Edition Season 5 are limited.</h2>
+            <p>Teams and individual players — secure your place before the draw closes. Once the roster slots are filled, registration closes.</p>
+          </div>
+          <div class="callout-right">
+            <ul class="checklist">
+              <li>Quick two-minute sign-up via Google Form</li>
+              <li>Open to full teams and individual players</li>
+              <li>Match schedule &amp; fixture confirmation on WhatsApp</li>
+            </ul>
+            <div class="callout-cta-wrap">
+              <a class="btn btn--dark" data-register href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener noreferrer">
+                <svg class="bat" aria-hidden="true"><use href="#bat-icon" /></svg>
+                Register Now <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: ORGANIZERS & WHATSAPP CONTACT FOOTER ============ -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-head">
+          <span class="eyebrow">Organisers</span>
+          <h2 id="contact-title">Registration Queries</h2>
+          <p>Questions about squads, fixtures, or entry? Reach out to our tournament organisers directly on WhatsApp.</p>
+        </div>
+
+        <div class="contacts" id="contacts"><!-- Populated from src/config.js --></div>
+      </div>
+
+      <footer class="footer">
+        <div class="wrap footer-inner">
+          <p><strong>A.G.W.A Super League (ASL)</strong> • Special Edition Season 5</p>
+          <p class="motto">Itefaaq, Itehaad, A-S-L ka Naara</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
