@@ -15,7 +15,7 @@ function showToast(msg) {
 const formReady =
   Boolean(GOOGLE_FORM_URL) &&
   GOOGLE_FORM_URL !== '#' &&
-  GOOGLE_FORM_URL !== 'https://forms.gle/vPvbsigz9Z9Lcb4x8';
+  GOOGLE_FORM_URL !== 'YOUR_GOOGLE_FORM_LINK_HERE';
 
 document.querySelectorAll('[data-register]').forEach((link) => {
   link.href = formReady ? GOOGLE_FORM_URL : '#';
