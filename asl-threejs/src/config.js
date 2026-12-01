@@ -4,7 +4,7 @@
    Paste your live Google Form link below before deploying. Every "Register Now"
    button on the page automatically uses GOOGLE_FORM_URL.
    ============================================================================ */
-export const GOOGLE_FORM_URL = "YOUR_GOOGLE_FORM_LINK_HERE";
+export const GOOGLE_FORM_URL = "https://forms.gle/vPvbsigz9Z9Lcb4x8";
 
 /* Organiser WhatsApp contacts.
    `wa` must be digits only in international format (no "+", spaces, or leading 0). */
